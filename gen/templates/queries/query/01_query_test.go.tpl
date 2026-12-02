@@ -54,6 +54,15 @@ var beforeTesting{{$upperName}} = func (context.Context, {{$txType}}) ({{join ",
 }
 
 func Test{{$upperName}} (t *testing.T) {
+  {{if eq $.Dialect "psql"}}
+  expectedSQL, err := renumberPostgresParams({{$lowerName}}SQL)
+  if err != nil {
+    t.Fatal(err)
+  }
+  {{else}}
+  expectedSQL := {{$lowerName}}SQL
+  {{end}}
+
   t.Run("Base", func(t *testing.T) {
     var sb strings.Builder
 
@@ -63,7 +72,7 @@ func Test{{$upperName}} (t *testing.T) {
       t.Fatal(err)
     }
 
-    if diff := cmp.Diff({{$lowerName}}SQL, sb.String()); diff != "" {
+    if diff := cmp.Diff(expectedSQL, sb.String()); diff != "" {
       t.Fatalf("unexpected result (-got +want):\n%s", diff)
     }
 
@@ -78,7 +87,7 @@ func Test{{$upperName}} (t *testing.T) {
       t.Fatal(err)
     }
 
-    queryDiff, err := testutils.QueryDiff({{$lowerName}}SQL, sb.String(), formatQuery)
+    queryDiff, err := testutils.QueryDiff(expectedSQL, sb.String(), formatQuery)
     if err != nil {
       t.Fatal(err)
     }
