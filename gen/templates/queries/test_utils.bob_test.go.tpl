@@ -9,7 +9,36 @@ var testDB bob.Transactor[bob.Tx]
 {{- end}}
 
 {{if eq $.Dialect "psql"}}
+  {{$.Importer.Import "strconv"}}
+  {{$.Importer.Import "strings"}}
+  {{$.Importer.Import "pg" "github.com/pganalyze/pg_query_go/v6"}}
   {{$.Importer.Import "pg_query" "github.com/wasilibs/go-pgquery"}}
+
+  // The PostgreSQL writer allocates a bind position for every parameter occurrence.
+  func renumberPostgresParams(query string) (string, error) {
+    scan, err := pg_query.Scan(query)
+    if err != nil {
+      return "", err
+    }
+
+    var sql strings.Builder
+    sql.Grow(len(query))
+    var previousEnd int32
+    position := 1
+    for _, token := range scan.GetTokens() {
+      if token.GetToken() != pg.Token_PARAM {
+        continue
+      }
+      sql.WriteString(query[previousEnd:token.GetStart()])
+      sql.WriteByte('$')
+      sql.WriteString(strconv.Itoa(position))
+      previousEnd = token.GetEnd()
+      position++
+    }
+    sql.WriteString(query[previousEnd:])
+    return sql.String(), nil
+  }
+
   func formatQuery(s string) (string, error) {
     aTree, err := pg_query.Parse(s)
     if err != nil {

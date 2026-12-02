@@ -86,6 +86,51 @@ func TestDriver(t *testing.T) {
 	t.Run("arg_type_order", func(t *testing.T) { testPostgresArgTypeOrder(t, dsn) })
 }
 
+func TestPostgresReusedArgument(t *testing.T) {
+	postgresContainer, err := postgres.Run(t.Context(), "postgres:18", postgres.BasicWaitStrategies())
+	testcontainers.CleanupContainer(t, postgresContainer)
+	if err != nil {
+		t.Fatalf("could not start postgres container: %v", err)
+	}
+	dsn, err := postgresContainer.ConnectionString(t.Context(), "sslmode=disable")
+	if err != nil {
+		t.Fatalf("could not get connection string: %v", err)
+	}
+	t.Setenv("PSQL_TEST_DSN", dsn)
+
+	db, err := sql.Open("postgres", dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := db.ExecContext(t.Context(), `CREATE TABLE widgets (id integer PRIMARY KEY, colour text NOT NULL)`); err != nil {
+		t.Fatal(err)
+	}
+
+	const query = `-- GetWidgetsByColour
+WITH picked AS (
+  SELECT id FROM widgets WHERE colour = $1 /* colour:string:notnull */
+)
+SELECT id FROM widgets WHERE '$1 café' <> $$ $1 $$ AND colour = $1
+  AND id IN (SELECT id FROM picked);`
+	queryDir := t.TempDir() + "/queries"
+	if err := os.Mkdir(queryDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(queryDir+"/widgets.sql", []byte(query), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	testgen.TestDriver(t, testgen.DriverTestConfig[any, any, IndexExtra]{
+		Root:      t.TempDir(),
+		Templates: gen.PSQLTemplates,
+		GetDriver: func() drivers.Interface[any, any, IndexExtra] {
+			return New(Config{Config: helpers.Config{Dsn: dsn, Queries: []string{queryDir}}})
+		},
+		SkipAssembleGolden: true,
+		Dialect:            "psql",
+	})
+}
+
 func testPostgresDriver(t *testing.T, dsn string) {
 	t.Helper()
 
