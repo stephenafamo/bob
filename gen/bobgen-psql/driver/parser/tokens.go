@@ -130,70 +130,51 @@ func (w walker) getEndOfTokenAfter(end int32, tokens ...pg.Token) int32 {
 }
 
 func (w walker) balanceParenthesis(info nodeInfo) nodeInfo {
-	if len(w.tokens) == 0 || info.start == -1 || info.end == -1 {
+	if !info.isValid() {
 		return info
 	}
 
-	startIndex := sort.Search(len(w.tokens)-1, func(i int) bool {
+	startIndex := sort.Search(len(w.tokens), func(i int) bool {
 		return w.tokens[i].Start >= info.start
 	})
-
-	if startIndex >= len(w.tokens) {
-		return info
-	}
-
-	count := 0
 	endIndex := startIndex
-
+	balance, lowest := 0, 0
 	for endIndex < len(w.tokens) && w.tokens[endIndex].End <= info.end {
 		switch w.tokens[endIndex].Token {
 		case openParToken:
-			count++
+			balance++
 		case closeParToken:
-			count--
+			balance--
+			lowest = min(lowest, balance)
 		}
-
-		if w.tokens[endIndex].End >= info.end {
-			break
-		}
-
 		endIndex++
 	}
 
-	// Increase the endIndex so we start at the next token
-	endIndex++
-	for endIndex < len(w.tokens) && count > 0 {
-		switch w.tokens[endIndex].Token {
+	// The first operand's missing '(' and the last operand's missing ')'
+	// can cancel out in the net balance. The lowest prefix reveals how
+	// many openings the span needs before counting its missing closings.
+	missingOpen, missingClose := -lowest, balance-lowest
+	start, end := info.start, info.end
+	for i := startIndex - 1; i >= 0 && missingOpen > 0; i-- {
+		switch w.tokens[i].Token {
 		case openParToken:
-			count++
+			missingOpen--
+			start = w.tokens[i].Start
 		case closeParToken:
-			count--
+			missingOpen++
 		}
-
-		if count == 0 {
-			info.end = w.tokens[endIndex].End
-			return info
-		}
-
-		endIndex++
 	}
-
-	// Decrease the startIndex so we start at the previous token
-	startIndex--
-	for startIndex >= 0 && count < 0 {
-		switch w.tokens[startIndex].Token {
+	for i := endIndex; i < len(w.tokens) && missingClose > 0; i++ {
+		switch w.tokens[i].Token {
 		case openParToken:
-			count++
+			missingClose++
 		case closeParToken:
-			count--
+			missingClose--
+			end = w.tokens[i].End
 		}
-
-		if count == 0 {
-			info.start = w.tokens[startIndex].Start
-			return info
-		}
-
-		startIndex--
+	}
+	if missingOpen == 0 && missingClose == 0 {
+		info.start, info.end = start, end
 	}
 
 	return info
