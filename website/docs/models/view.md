@@ -87,7 +87,7 @@ MySQL does not support a table alias on the `INSERT` target (`INSERT INTO t AS a
 
 ## Columns
 
-A [`expr.Columns`](https://pkg.go.dev/github.com/stephenafamo/bob/expr.Columns) field.
+A [`expr.ColumnsExpr`](https://pkg.go.dev/github.com/stephenafamo/bob/expr#ColumnsExpr) field.
 This is also a bob [expression](../query-builder/building-queries#expressions). Which by default, the expression evaluates to:
 
 ```sql

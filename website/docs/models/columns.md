@@ -5,12 +5,12 @@ description: Manipulate column lists
 
 # Columns
 
-The [`expr.Columns`](https://pkg.go.dev/github.com/stephenafamo/bob/expr.Columns) type is a bob [expression](../query-builder/building-queries#expressions).
+The [`expr.ColumnsExpr`](https://pkg.go.dev/github.com/stephenafamo/bob/expr#ColumnsExpr) type is a bob [expression](../query-builder/building-queries#expressions).
 
-To create a new columns list, use `orm.NewColumns(names ...string)`. You can then add the parent table with [WithParent()](#withparent)
+To create a new columns list, use `expr.NewColumnsExpr(names ...string)`. You can then add the parent table with [WithParent()](#withparent)
 
 ```go
-orm.NewColumns("id", "name", "email").WithParent("public.users")
+expr.NewColumnsExpr("id", "name", "email").WithParent("public.users")
 ```
 
 ```sql
