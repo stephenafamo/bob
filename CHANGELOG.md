@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `github.com/stephenafamo/bob/types/pgtypes` no longer imports `github.com/lib/pq`. `pgtypes.Array.Value()` builds the array literal itself and returns what it returned before, so a project whose models are generated for the native pgx driver no longer links `lib/pq`. One difference: `pq.EnableInfinityTs` no longer applies to the `time.Time` elements of an array passed through `Value()`.
+
 ## [v0.51.0] - 2026-11-22
 
 ### Added
