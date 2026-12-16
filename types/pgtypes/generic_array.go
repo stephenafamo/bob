@@ -3,9 +3,9 @@ package pgtypes
 import (
 	"database/sql"
 	"database/sql/driver"
+	"reflect"
 
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/lib/pq"
 )
 
 var (
@@ -73,11 +73,23 @@ func (a *Array[T]) Scan(src any) error {
 }
 
 // Value implements the driver.Valuer interface.
+// It returns the text array literal, or nil for a nil Array.
 func (a Array[T]) Value() (driver.Value, error) {
-	// bytea elements must be hex encoded, which pq.GenericArray does not do
-	if b, ok := any(a).(Array[[]byte]); ok {
-		return pq.ByteaArray(b).Value()
+	if a == nil {
+		return nil, nil //nolint:nilnil
 	}
 
-	return pq.GenericArray{A: []T(a)}.Value()
+	if len(a) == 0 {
+		return "{}", nil
+	}
+
+	// bytea elements must be hex encoded
+	if b, ok := any(a).(Array[[]byte]); ok {
+		return byteaArrayLiteral(b), nil
+	}
+
+	// At least two curly brackets, N bytes of values and N-1 bytes of delimiters
+	b, _, err := appendArray(make([]byte, 0, 1+2*len(a)), reflect.ValueOf(a), len(a))
+
+	return string(b), err
 }
