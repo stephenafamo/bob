@@ -35,6 +35,23 @@ func hintQuotedTables(tables ...string) string {
 	return b.String()
 }
 
+// hintQuotedIndex formats the argument of an index-level optimizer hint:
+// one table, then optional index names. MySQL requires no comma after the
+// table, e.g. INDEX(`t` `idx1`, `idx2`).
+func hintQuotedIndex(table string, indexes ...string) string {
+	var b strings.Builder
+	Dialect.WriteQuoted(&b, table)
+	for i, idx := range indexes {
+		if i == 0 {
+			b.WriteString(" ")
+		} else {
+			b.WriteString(", ")
+		}
+		Dialect.WriteQuoted(&b, idx)
+	}
+	return b.String()
+}
+
 func QBName[Q hintable](name string) bob.Mod[Q] {
 	hint := fmt.Sprintf("QB_NAME(%s)", name)
 	return bob.ModFunc[Q](func(q Q) {
@@ -133,113 +150,113 @@ func NoMerge[Q hintable](tables ...string) bob.Mod[Q] {
 	})
 }
 
-func Index[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("INDEX(%s)", hintQuotedTables(tables...))
+func Index[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("INDEX(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func NoIndex[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("NO_INDEX(%s)", hintQuotedTables(tables...))
+func NoIndex[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("NO_INDEX(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func GroupIndex[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("GROUP_INDEX(%s)", hintQuotedTables(tables...))
+func GroupIndex[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("GROUP_INDEX(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func NoGroupIndex[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("NO_GROUP_INDEX(%s)", hintQuotedTables(tables...))
+func NoGroupIndex[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("NO_GROUP_INDEX(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func JoinIndex[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("JOIN_INDEX(%s)", hintQuotedTables(tables...))
+func JoinIndex[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("JOIN_INDEX(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func NoJoinIndex[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("NO_JOIN_INDEX(%s)", hintQuotedTables(tables...))
+func NoJoinIndex[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("NO_JOIN_INDEX(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func OrderIndex[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("ORDER_INDEX(%s)", hintQuotedTables(tables...))
+func OrderIndex[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("ORDER_INDEX(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func NoOrderIndex[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("NO_ORDER_INDEX(%s)", hintQuotedTables(tables...))
+func NoOrderIndex[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("NO_ORDER_INDEX(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func IndexMerge[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("INDEX_MERGE(%s)", hintQuotedTables(tables...))
+func IndexMerge[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("INDEX_MERGE(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func NoIndexMerge[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("NO_INDEX_MERGE(%s)", hintQuotedTables(tables...))
+func NoIndexMerge[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("NO_INDEX_MERGE(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func MRR[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("MRR(%s)", hintQuotedTables(tables...))
+func MRR[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("MRR(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func NoMRR[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("NO_MRR(%s)", hintQuotedTables(tables...))
+func NoMRR[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("NO_MRR(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func NoICP[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("NO_ICP(%s)", hintQuotedTables(tables...))
+func NoICP[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("NO_ICP(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func NoRangeOptimazation[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("NO_RANGE_OPTIMAZATION(%s)", hintQuotedTables(tables...))
+func NoRangeOptimazation[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("NO_RANGE_OPTIMAZATION(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func SkipScan[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("SKIP_SCAN(%s)", hintQuotedTables(tables...))
+func SkipScan[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("SKIP_SCAN(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
 }
 
-func NoSkipScan[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("NO_SKIP_SCAN(%s)", hintQuotedTables(tables...))
+func NoSkipScan[Q hintable](table string, indexes ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("NO_SKIP_SCAN(%s)", hintQuotedIndex(table, indexes...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
