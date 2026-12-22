@@ -224,8 +224,8 @@ func NoICP[Q hintable](tables ...string) bob.Mod[Q] {
 	})
 }
 
-func NoRangeOptimazation[Q hintable](tables ...string) bob.Mod[Q] {
-	hint := fmt.Sprintf("NO_RANGE_OPTIMAZATION(%s)", hintQuotedTables(tables...))
+func NoRangeOptimization[Q hintable](tables ...string) bob.Mod[Q] {
+	hint := fmt.Sprintf("NO_RANGE_OPTIMIZATION(%s)", hintQuotedTables(tables...))
 	return bob.ModFunc[Q](func(q Q) {
 		q.AppendHint(hint)
 	})
