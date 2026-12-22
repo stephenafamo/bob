@@ -113,8 +113,8 @@ func NoICP(tables ...string) bob.Mod[*dialect.UpdateQuery] {
 	return dialect.NoICP[*dialect.UpdateQuery](tables...)
 }
 
-func NoRangeOptimazation(tables ...string) bob.Mod[*dialect.UpdateQuery] {
-	return dialect.NoRangeOptimazation[*dialect.UpdateQuery](tables...)
+func NoRangeOptimization(tables ...string) bob.Mod[*dialect.UpdateQuery] {
+	return dialect.NoRangeOptimization[*dialect.UpdateQuery](tables...)
 }
 
 func SkipScan(tables ...string) bob.Mod[*dialect.UpdateQuery] {
