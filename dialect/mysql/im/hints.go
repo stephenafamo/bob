@@ -61,68 +61,68 @@ func NoMerge(tables ...string) bob.Mod[*dialect.InsertQuery] {
 	return dialect.NoMerge[*dialect.InsertQuery](tables...)
 }
 
-func Index(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.Index[*dialect.InsertQuery](tables...)
+func Index(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.Index[*dialect.InsertQuery](table, indexes...)
 }
 
-func NoIndex(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.NoIndex[*dialect.InsertQuery](tables...)
+func NoIndex(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.NoIndex[*dialect.InsertQuery](table, indexes...)
 }
 
-func GroupIndex(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.GroupIndex[*dialect.InsertQuery](tables...)
+func GroupIndex(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.GroupIndex[*dialect.InsertQuery](table, indexes...)
 }
 
-func NoGroupIndex(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.NoGroupIndex[*dialect.InsertQuery](tables...)
+func NoGroupIndex(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.NoGroupIndex[*dialect.InsertQuery](table, indexes...)
 }
 
-func JoinIndex(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.JoinIndex[*dialect.InsertQuery](tables...)
+func JoinIndex(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.JoinIndex[*dialect.InsertQuery](table, indexes...)
 }
 
-func NoJoinIndex(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.NoJoinIndex[*dialect.InsertQuery](tables...)
+func NoJoinIndex(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.NoJoinIndex[*dialect.InsertQuery](table, indexes...)
 }
 
-func OrderIndex(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.OrderIndex[*dialect.InsertQuery](tables...)
+func OrderIndex(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.OrderIndex[*dialect.InsertQuery](table, indexes...)
 }
 
-func NoOrderIndex(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.NoOrderIndex[*dialect.InsertQuery](tables...)
+func NoOrderIndex(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.NoOrderIndex[*dialect.InsertQuery](table, indexes...)
 }
 
-func IndexMerge(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.IndexMerge[*dialect.InsertQuery](tables...)
+func IndexMerge(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.IndexMerge[*dialect.InsertQuery](table, indexes...)
 }
 
-func NoIndexMerge(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.NoIndexMerge[*dialect.InsertQuery](tables...)
+func NoIndexMerge(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.NoIndexMerge[*dialect.InsertQuery](table, indexes...)
 }
 
-func MRR(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.MRR[*dialect.InsertQuery](tables...)
+func MRR(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.MRR[*dialect.InsertQuery](table, indexes...)
 }
 
-func NoMRR(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.NoMRR[*dialect.InsertQuery](tables...)
+func NoMRR(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.NoMRR[*dialect.InsertQuery](table, indexes...)
 }
 
-func NoICP(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.NoICP[*dialect.InsertQuery](tables...)
+func NoICP(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.NoICP[*dialect.InsertQuery](table, indexes...)
 }
 
-func NoRangeOptimazation(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.NoRangeOptimazation[*dialect.InsertQuery](tables...)
+func NoRangeOptimazation(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.NoRangeOptimazation[*dialect.InsertQuery](table, indexes...)
 }
 
-func SkipScan(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.SkipScan[*dialect.InsertQuery](tables...)
+func SkipScan(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.SkipScan[*dialect.InsertQuery](table, indexes...)
 }
 
-func NoSkipScan(tables ...string) bob.Mod[*dialect.InsertQuery] {
-	return dialect.NoSkipScan[*dialect.InsertQuery](tables...)
+func NoSkipScan(table string, indexes ...string) bob.Mod[*dialect.InsertQuery] {
+	return dialect.NoSkipScan[*dialect.InsertQuery](table, indexes...)
 }
 
 func Semijoin(strategy ...string) bob.Mod[*dialect.InsertQuery] {
