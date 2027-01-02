@@ -150,7 +150,7 @@ type Config struct {
 | tags                | Struct tags to generate                                                                                         | []                       |
 | no_tests            | Disable generating go test files                                                                                | false                    |
 | no_back_referencing | If this is set to true, when relationships are loaded, the parent is not added to the loaded object's relations | false                    |
-| struct_tag_casing   | Decides the casing for go structure tag names. camel, title or snake (default snake)                            | "snake"                  |
+| struct_tag_casing   | Decides the casing for go structure tag names. camel, lower_camel, title or snake (default snake). `camel` uppercases acronyms Go-style (`acronym_id` -> `acronymID`), `lower_camel` follows the JSON camelCase convention (`acronym_id` -> `acronymId`) | "snake"                  |
 | relation_tag        | Struct tag for the relationship object                                                                          | "-"                      |
 | relation_tag_count  | Struct tag for the counts (C) struct field added by the counts plugin                                           | "-"                      |
 | relation_loaded_name | Name of the nested struct on `R` that tracks whether each relationship has been loaded. Must be an exported Go identifier. Renames both the field on `R` and the underlying type suffix (`<table>R<name>`). [See more](./relationships#checking-if-a-relationship-has-been-loaded) | "Loaded"                 |

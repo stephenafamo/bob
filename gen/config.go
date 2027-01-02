@@ -21,7 +21,9 @@ type Config[ConstraintExtra any] struct {
 	NoTests bool `yaml:"no_tests"`
 	// Disable back referencing in the loaded relationship structs
 	NoBackReferencing bool `yaml:"no_back_referencing"`
-	// Decides the casing for go structure tag names. camel, title or snake (default snake)
+	// Decides the casing for go structure tag names. camel, lower_camel, title or snake (default snake).
+	// "camel" uppercases acronyms Go-style (acronym_id -> acronymID) while
+	// "lower_camel" follows JSON camelCase convention (acronym_id -> acronymId).
 	StructTagCasing string `yaml:"struct_tag_casing"`
 	// Relationship struct tag name
 	RelationTag string `yaml:"relation_tag"`
