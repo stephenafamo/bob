@@ -9,6 +9,7 @@ import (
 	"unicode"
 
 	"github.com/Masterminds/sprig/v3"
+	"github.com/huandu/xstrings"
 	"github.com/stephenafamo/bob/gen/drivers"
 	"github.com/stephenafamo/bob/gen/language"
 	"github.com/stephenafamo/bob/internal"
@@ -168,6 +169,8 @@ var templateFunctions = template.FuncMap{
 		switch casing {
 		case "camel":
 			return strmangle.CamelCase(name)
+		case "lower_camel":
+			return xstrings.FirstRuneToLower(xstrings.ToCamelCase(xstrings.ToSnakeCase(name)))
 		case "title":
 			return strmangle.TitleCase(name)
 		case "alias":

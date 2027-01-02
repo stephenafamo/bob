@@ -64,6 +64,8 @@ func (t QueryResultTags) FieldTags(cols QueryCols) []string {
 			names[i] = col.Name
 		case "camel":
 			names[i] = strmangle.CamelCase(xstrings.ToSnakeCase(col.Name))
+		case "lower_camel":
+			names[i] = xstrings.FirstRuneToLower(xstrings.ToCamelCase(xstrings.ToSnakeCase(col.Name)))
 		default:
 			names[i] = xstrings.ToSnakeCase(col.Name)
 		}
